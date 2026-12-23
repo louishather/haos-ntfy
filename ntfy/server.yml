@@ -1,0 +1,12 @@
+# Generic, non-secret defaults, used when the owner's /share/ntfy/server.yml is missing.
+# The owner's file (ntfy-config repo) replaces this one, so it is a full file, not an overlay.
+#
+# run.sh forces the settings that keep the server closed (listen address, behind-proxy,
+# /data paths, deny-all, no web app, no signup) and writes auth-users, auth-access and
+# auth-tokens from the app's options, so none of those belong in either file.
+# Attachments, web push and e-mail stay off because their settings are never set.
+#
+# No base-url here: it is the owner's public hostname and goes in their file.
+
+cache-duration: "12h"
+log-level: "info"

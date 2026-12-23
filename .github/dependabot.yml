@@ -1,0 +1,9 @@
+# Opens a PR when the official ntfy image has a new release. The PR must also bump
+# `version` in ntfy/config.yaml and add a ntfy/CHANGELOG.md entry (docs/release.md).
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /ntfy
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1

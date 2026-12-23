@@ -1,0 +1,27 @@
+name: ntfy
+slug: ntfy
+version: "2.38.4-2"
+description: ntfy notification server (official image, config from this repo)
+url: https://github.com/louishather/haos-ntfy
+arch:
+  - amd64
+startup: application
+boot: auto
+# Listen on the internal network only: null means no host port is published.
+ports:
+  80/tcp: null
+watchdog: http://[HOST]:[PORT:80]/v1/health
+# The owner's non-secret server.yml, deployed by Vibe deploy from the ntfy-config repo to
+# /share/ntfy/, is read from /share/ntfy/server.yml. Read-only. /share is shared with other
+# apps but never holds secrets.yaml; the HA config folder is deliberately NOT mapped.
+map:
+  - type: share
+    read_only: true
+# No `image` key on purpose: the Supervisor builds ./Dockerfile on the box.
+options:
+  ha_token: ""
+  phone_password: ""
+schema:
+  # Both are checked again by run.sh, which refuses to start on a bad value.
+  ha_token: password
+  phone_password: password
